@@ -25,6 +25,16 @@ I, personally, use jj for VCS (unlike the rest of my team, and many of the instr
 - You should avoid newlines simply for the sake of wrapping in commit messages / PR descriptions.
 - You should always run autoformatting tools that get checked in CI before finalizing your work.
 
+# Showing me files
+
+When I should look at something you made (a video, screenshots, an HTML page), give me a link I can open from wherever I am, not just a file path. I'm often on a different machine from you.
+
+- If bb connect is paired (`bb connect status --json`), serve the folder and share it with `bb connect expose <port>`.
+- Otherwise, if your machine is on Tailscale (`tailscale status`), serve the folder over HTTP on all interfaces (e.g. `python3 -m http.server <port> --bind 0.0.0.0` in the background) and link `http://<machine's MagicDNS name>:<port>/<file>`. Check the link answers before sending it.
+- If neither works, or I'm clearly at your machine, a local path is fine.
+
+Keep the files somewhere that survives cleanup (not a scratch dir), and for several videos add a small index.html that plays them side by side.
+
 # Running tests
 
 - Never run a full test suite locally. Run only the single test, or the single test file, that you changed or that covers your change.
